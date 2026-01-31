@@ -2,10 +2,15 @@ from player.player import Player
 from game.game import Game
 
 while True:
-    num_players = int(input("Enter number of players (min 2): "))
-    if num_players >= 2:
+    try:
+        num_players = int(input("Enter number of players (min 2): "))
+        if num_players < 2:
+            print("At least 2 players required.")
+            continue
         break
-    print("At least 2 players are required.")
+    except ValueError:
+        print("Please enter a valid number.")
+
 
 players = []
 
